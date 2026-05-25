@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deslumbre Beleza — Sobrancelhas & Cílios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --creme:     #faf6f1;
+      --creme2:    #f2ebe0;
+      --rosa:      #e8c9c1;
+      --rose-mid:  #c9958a;
+      --rose-deep: #9e5f56;
+      --dourado:   #c8a97a;
+      --dourado2:  #a07848;
+      --escuro:    #2a1f1d;
+      --cinza:     #7a6e6b;
+      --borda:     #e5ddd5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--creme);
+      color: var(--escuro);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* cursor personalizado */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--rose-deep);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.25s, height 0.25s, opacity 0.25s;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--rose-mid);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: left 0.12s ease-out, top 0.12s ease-out, width 0.25s, height 0.25s;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 6vw;
+      background: rgba(250, 246, 241, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--borda);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      display: flex; flex-direction: column; gap: 0;
+      text-decoration: none;
+    }
+    .nav-logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--escuro);
+      line-height: 1;
+    }
+    .nav-logo-sub {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-mid);
+      margin-top: 2px;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cinza); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose-deep); }
+
+    .btn-agendar {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; background: var(--escuro); color: var(--creme);
+      border: none; padding: 0.65rem 1.5rem; border-radius: 2rem;
+      cursor: none; transition: background 0.25s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-agendar:hover { background: var(--rose-deep); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0; left: 50%;
+      background: var(--creme2);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 5vw 6rem 8vw;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem; font-weight: 400; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--rose-mid);
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; flex: 0 0 24px; height: 1px; background: var(--rosa);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 600; line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.75rem;
+    }
+    .hero-title em { font-style: italic; color: var(--rose-deep); }
+
+    .hero-desc {
+      font-size: 0.95rem; font-weight: 300; color: var(--cinza);
+      line-height: 1.8; max-width: 38ch; margin-bottom: 2.75rem;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      background: var(--rose-deep); color: #fff;
+      border: none; padding: 0.95rem 2.25rem;
+      border-radius: 2rem; font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: none; transition: background 0.25s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--escuro); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent; color: var(--escuro);
+      border: 1px solid var(--borda); padding: 0.95rem 2.25rem;
+      border-radius: 2rem; font-size: 0.8rem; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: none; transition: border-color 0.25s, transform 0.15s;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: var(--rose-mid); transform: translateY(-2px); }
+
+    .hero-image {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem 3rem;
+    }
+
+    .hero-img-frame {
+      width: 100%; max-width: 360px;
+      aspect-ratio: 3/4;
+      border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+      background: var(--rosa);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .hero-img-inner {
+      font-size: 5rem; line-height: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+
+    .hero-pill {
+      position: absolute; bottom: 3.5rem; right: 2rem;
+      background: white; border-radius: 1rem;
+      padding: 0.9rem 1.25rem;
+      box-shadow: 0 12px 40px rgba(158,95,86,0.12);
+      display: flex; align-items: center; gap: 0.75rem;
+      animation: float 5s ease-in-out infinite;
+      animation-delay: 0.5s;
+    }
+
+    .pill-icon {
+      width: 2.25rem; height: 2.25rem;
+      border-radius: 50%; background: var(--creme2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .pill-text { font-size: 0.75rem; color: var(--cinza); line-height: 1.4; }
+    .pill-text strong { display: block; color: var(--escuro); font-size: 0.85rem; }
+
+    .hero-pill2 {
+      position: absolute; top: 4rem; left: 2rem;
+      background: var(--escuro); border-radius: 1rem;
+      padding: 0.75rem 1.1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+      animation: float 5s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+    .pill2-text { font-size: 0.72rem; color: rgba(250,246,241,0.6); line-height: 1.4; }
+    .pill2-text strong { display: block; color: var(--creme); font-size: 0.82rem; }
+
+    /* ── SERVIÇOS ── */
+    .section { padding: 6rem 8vw; }
+    .section-label {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rose-mid); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600; letter-spacing: -0.01em;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: white; border-radius: 1.25rem;
+      border: 1px solid var(--borda);
+      padding: 2rem 1.75rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--creme2) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(158,95,86,0.1); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon { font-size: 2rem; margin-bottom: 1.25rem; display: block; }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem;
+    }
+    .service-desc { font-size: 0.85rem; color: var(--cinza); line-height: 1.7; margin-bottom: 1.5rem; }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; color: var(--rose-deep);
+    }
+    .service-price span { font-size: 0.8rem; font-family: 'Jost', sans-serif; font-weight: 300; color: var(--cinza); }
+
+    /* ── POR QUÊ NÓS ── */
+    .why-section {
+      background: var(--escuro);
+      padding: 6rem 8vw;
+      position: relative; overflow: hidden;
+    }
+    .why-section::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,122,0.08), transparent 70%);
+    }
+
+    .why-section .section-label { color: var(--rosa); }
+    .why-section .section-title { color: var(--creme); }
+
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .why-item { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; }
+    .why-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 600; color: var(--dourado); line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .why-title { font-size: 0.95rem; font-weight: 500; color: var(--creme); margin-bottom: 0.5rem; }
+    .why-desc { font-size: 0.8rem; color: rgba(250,246,241,0.5); line-height: 1.7; }
+
+    /* ── DEPOIMENTOS ── */
+    .reviews-section { padding: 6rem 8vw; }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .review-card {
+      background: white; border-radius: 1.25rem;
+      border: 1px solid var(--borda); padding: 1.75rem;
+    }
+    .review-stars { color: var(--dourado); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .review-text { font-size: 0.9rem; color: var(--cinza); line-height: 1.75; margin-bottom: 1.25rem; font-style: italic; }
+    .review-author { font-size: 0.8rem; font-weight: 500; color: var(--escuro); }
+    .review-service { font-size: 0.72rem; color: var(--rose-mid); margin-top: 2px; }
+
+    /* ── CTA AGENDAMENTO ── */
+    .cta-section {
+      margin: 0 8vw 6rem;
+      background: var(--creme2);
+      border: 1px solid var(--borda);
+      border-radius: 1.5rem;
+      padding: 5rem 6vw;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::after {
+      content: '✦';
+      position: absolute; right: 10%; top: 50%;
+      transform: translateY(-50%);
+      font-size: 8rem; color: var(--rosa); opacity: 0.4;
+      font-family: serif; pointer-events: none;
+    }
+
+    .cta-text { position: relative; z-index: 1; }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600; line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .cta-title em { font-style: italic; color: var(--rose-deep); }
+    .cta-sub { font-size: 0.9rem; color: var(--cinza); max-width: 38ch; line-height: 1.7; }
+
+    .cta-actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+    .cta-whatsapp {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: #25d366; color: white;
+      border: none; padding: 0.95rem 1.75rem;
+      border-radius: 2rem; font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: none; transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .cta-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+    .cta-note { font-size: 0.72rem; color: var(--cinza); letter-spacing: 0.04em; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--escuro);
+      padding: 3.5rem 8vw 2rem;
+      color: rgba(250,246,241,0.5);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 2rem; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 2.5rem; margin-bottom: 2rem;
+    }
+    .footer-brand {}
+    .footer-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; color: var(--creme);
+      letter-spacing: 0.04em;
+    }
+    .footer-tagline { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rosa); margin-top: 4px; }
+    .footer-links { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--creme); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col a { font-size: 0.82rem; color: rgba(250,246,241,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--rosa); }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-copy { font-size: 0.75rem; }
+    .footer-credit { font-size: 0.75rem; }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero::before { display: none; }
+      .hero-image { display: none; }
+      .hero-content { padding: 7rem 5vw 4rem; }
+      .nav-links { display: none; }
+      .cta-section { flex-direction: column; }
+      .cta-section::after { display: none; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-main">Deslumbre</span>
+      <span class="nav-logo-sub">Beleza Studio</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="#contato" class="btn-agendar">Agendar agora</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content reveal">
+      <p class="hero-eyebrow">Sobrancelhas &amp; Cílios</p>
+      <h1 class="hero-title">
+        O olhar que<br>
+        <em>te define</em>,<br>
+        perfeito.
+      </h1>
+      <p class="hero-desc">
+        Na Deslumbre Beleza, cada detalhe é pensado para realçar sua beleza natural. Especialistas em design de sobrancelhas e alongamento de cílios.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn-primary">Agendar horário</a>
+        <a href="#servicos" class="btn-ghost">Ver serviços</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-frame">
+        <div class="hero-img-inner">
+          <span>✨</span>
+          <span style="font-size:1rem; font-family:'Cormorant Garamond',serif; color:var(--rose-deep); font-style:italic;">sua foto aqui</span>
+        </div>
+      </div>
+      <div class="hero-pill">
+        <div class="pill-icon">⭐</div>
+        <div class="pill-text">
+          <strong>4.9 / 5.0</strong>
+          +300 avaliações
+        </div>
+      </div>
+      <div class="hero-pill2">
+        <div class="pill-icon" style="font-size:1rem">🗓️</div>
+        <div class="pill2-text">
+          <strong>Agenda aberta</strong>
+          Agende hoje mesmo
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos">
+    <div class="section-header reveal">
+      <p class="section-label">O que fazemos</p>
+      <h2 class="section-title">Nossos serviços</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal" style="transition-delay:.05s">
+        <span class="service-icon">🪄</span>
+        <h3 class="service-name">Design de Sobrancelha</h3>
+        <p class="service-desc">Mapeamento facial e design personalizado para valorizar o formato do seu rosto e seus traços naturais.</p>
+        <div class="service-price">R$ 60 <span>/ sessão</span></div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <span class="service-icon">🖊️</span>
+        <h3 class="service-name">Micropigmentação</h3>
+        <p class="service-desc">Técnica semipermanente para definir, preencher e dar forma às sobrancelhas com resultado natural.</p>
+        <div class="service-price">R$ 350 <span>/ sessão</span></div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.15s">
+        <span class="service-icon">🌿</span>
+        <h3 class="service-name">Henna de Sobrancelha</h3>
+        <p class="service-desc">Coloração natural que realça o fio e define o contorno com durabilidade de até 4 semanas.</p>
+        <div class="service-price">R$ 45 <span>/ sessão</span></div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <span class="service-icon">✨</span>
+        <h3 class="service-name">Alongamento de Cílios</h3>
+        <p class="service-desc">Fio a fio ou volume russo — para um olhar intenso, marcante e completamente naturalizado.</p>
+        <div class="service-price">R$ 180 <span>/ sessão</span></div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.25s">
+        <span class="service-icon">🔄</span>
+        <h3 class="service-name">Manutenção de Cílios</h3>
+        <p class="service-desc">Reposição dos fios caídos para manter o volume e o acabamento sempre impecável.</p>
+        <div class="service-price">R$ 90 <span>/ sessão</span></div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.3s">
+        <span class="service-icon">💆‍♀️</span>
+        <h3 class="service-name">Lifting de Cílios</h3>
+        <p class="service-desc">Curvatura permanente que abre o olhar e dispensa o uso de rímel por semanas.</p>
+        <div class="service-price">R$ 120 <span>/ sessão</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POR QUÊ NÓS -->
+  <section class="why-section" id="sobre">
+    <div class="reveal">
+      <p class="section-label">Por que a Deslumbre</p>
+      <h2 class="section-title" style="color:var(--creme)">Excelência em cada detalhe</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal" style="transition-delay:.05s">
+        <div class="why-num">5+</div>
+        <div class="why-title">Anos de experiência</div>
+        <div class="why-desc">Profissionais especializadas e atualizadas nas últimas técnicas do mercado.</div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:.1s">
+        <div class="why-num">2k+</div>
+        <div class="why-title">Clientes atendidas</div>
+        <div class="why-desc">Histórico de resultados que transformam e encantam.</div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:.15s">
+        <div class="why-num">100%</div>
+        <div class="why-title">Produtos certificados</div>
+        <div class="why-desc">Usamos apenas insumos de alta qualidade, seguros e hipoalergênicos.</div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:.2s">
+        <div class="why-num">✦</div>
+        <div class="why-title">Ambiente acolhedor</div>
+        <div class="why-desc">Espaço pensado para o seu conforto e bem-estar em cada visita.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="reviews-section" id="depoimentos">
+    <div class="section-header reveal">
+      <p class="section-label">O que dizem nossas clientes</p>
+      <h2 class="section-title">Depoimentos</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal" style="transition-delay:.05s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Fiz o design de sobrancelha e fiquei apaixonada! Ficou super natural, combinou perfeitamente com meu rosto."</p>
+        <div class="review-author">Fernanda S.</div>
+        <div class="review-service">Design de Sobrancelha</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.1s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Meu alongamento de cílios ficou lindo! Atendimento impecável, me senti super à vontade. Já agendei a manutenção!"</p>
+        <div class="review-author">Camila R.</div>
+        <div class="review-service">Alongamento de Cílios</div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.15s">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Fiz micropigmentação e o resultado foi incrível. Parece maquiagem natural todos os dias. Recomendo demais!"</p>
+        <div class="review-author">Juliana M.</div>
+        <div class="review-service">Micropigmentação</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA AGENDAMENTO -->
+  <div class="cta-section reveal" id="contato">
+    <div class="cta-text">
+      <h2 class="cta-title">Pronta para se <em>deslumbrar?</em></h2>
+      <p class="cta-sub">Agende seu horário agora mesmo pelo WhatsApp. É rápido, fácil e sem complicação.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20Deslumbre%20Beleza." class="cta-whatsapp" target="_blank">
+        <span>💬</span> Agendar pelo WhatsApp
+      </a>
+      <p class="cta-note">Seg – Sáb &nbsp;|&nbsp; 9h às 19h</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">Deslumbre Beleza</div>
+        <div class="footer-tagline">Sobrancelhas &amp; Cílios Studio</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#servicos">Design de Sobrancelha</a></li>
+            <li><a href="#servicos">Micropigmentação</a></li>
+            <li><a href="#servicos">Henna</a></li>
+            <li><a href="#servicos">Alongamento de Cílios</a></li>
+            <li><a href="#servicos">Lifting de Cílios</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Localização</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Deslumbre Beleza. Todos os direitos reservados.</span>
+      <span class="footer-credit">Feito com ✦ e muito carinho</span>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor personalizado
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursor-ring');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+      ring.style.left   = e.clientX + 'px';
+      ring.style.top    = e.clientY + 'px';
+    });
+
+    // Reveal ao scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
